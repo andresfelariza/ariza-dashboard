@@ -254,7 +254,9 @@
           .join("")
       : `<div class="kp-none">No activities this week</div>`;
 
-    const practice = cfg.practice || null;
+    // Practice button follows the open Tutor task (no hardcoded games).
+    const openTutor = tutors.find((t) => (t.status || "").toLowerCase() !== "done" && t.url);
+    const practice = openTutor ? { title: openTutor.title, icon: "🎮", url: openTutor.url } : null;
     const practiceHtml = practice
       ? `<a class="kp-practice btn btn-practice" href="${esc(practice.url)}" target="_blank" rel="noopener">${esc(practice.icon || "🎮")} ${esc(practice.title || "Practice")}</a>`
       : "";
