@@ -364,6 +364,11 @@
           ? '<p class="grocery-sync-note">Live sync on · encrypted</p>'
           : '<p class="grocery-sync-note">This device only · connect Firebase for family sync</p>';
       html += modeNote;
+      html +=
+        '<div class="grocery-add-row">' +
+        '<input type="text" id="grocery-add-input" class="grocery-add-input" placeholder="Add item…" maxlength="80" autocomplete="off" />' +
+        '<button type="button" class="btn btn-accent" id="grocery-add-btn">Add</button>' +
+        "</div>";
 
       Object.keys(byStore).forEach((storeName) => {
         html += '<div class="grocery-store"><h3>' + this.esc(storeName) + "</h3>";
@@ -385,11 +390,6 @@
         html += "</div>";
       });
 
-      html +=
-        '<div class="grocery-add-row">' +
-        '<input type="text" id="grocery-add-input" class="grocery-add-input" placeholder="Add item…" maxlength="80" autocomplete="off" />' +
-        '<button type="button" class="btn btn-accent" id="grocery-add-btn">Add</button>' +
-        "</div>";
       html +=
         '<div class="modal-footer-actions">' +
         '<button type="button" class="btn btn-clear" id="grocery-clear">Clear checks</button>' +
@@ -422,7 +422,11 @@
       const doAdd = () => {
         if (!addInput) return;
         const item = this.addItem(addInput.value);
-        if (item) this.openModal();
+        if (item) {
+          this.openModal();
+          const again = document.getElementById("grocery-add-input");
+          if (again) again.focus(); // ready for the next item
+        }
       };
       if (addBtn) addBtn.addEventListener("click", doAdd);
       if (addInput) {
@@ -432,7 +436,7 @@
             doAdd();
           }
         });
-        setTimeout(() => addInput.focus(), 50);
+        // No autofocus: it scrolled the list to the bottom and popped up the phone keyboard
       }
     },
   };
